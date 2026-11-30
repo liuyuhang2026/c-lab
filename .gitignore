@@ -1,0 +1,4 @@
+*.o
+*.elf
+count
+hello
