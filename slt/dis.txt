@@ -1,0 +1,283 @@
+
+testfw.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000008 <Reset_Handler>:
+   8:	b580      	push	{r7, lr}
+   a:	af00      	add	r7, sp, #0
+   c:	f000 f90a 	bl	224 <main>
+  10:	e7fe      	b.n	10 <Reset_Handler+0x8>
+	...
+
+00000014 <print>:
+  14:	b480      	push	{r7}
+  16:	b083      	sub	sp, #12
+  18:	af00      	add	r7, sp, #0
+  1a:	6078      	str	r0, [r7, #4]
+  1c:	e005      	b.n	2a <print+0x16>
+  1e:	687b      	ldr	r3, [r7, #4]
+  20:	1c5a      	adds	r2, r3, #1
+  22:	607a      	str	r2, [r7, #4]
+  24:	781a      	ldrb	r2, [r3, #0]
+  26:	4b06      	ldr	r3, [pc, #24]	; (40 <print+0x2c>)
+  28:	601a      	str	r2, [r3, #0]
+  2a:	687b      	ldr	r3, [r7, #4]
+  2c:	781b      	ldrb	r3, [r3, #0]
+  2e:	2b00      	cmp	r3, #0
+  30:	d1f5      	bne.n	1e <print+0xa>
+  32:	bf00      	nop
+  34:	bf00      	nop
+  36:	370c      	adds	r7, #12
+  38:	46bd      	mov	sp, r7
+  3a:	bc80      	pop	{r7}
+  3c:	4770      	bx	lr
+  3e:	bf00      	nop
+  40:	4000c000 	.word	0x4000c000
+
+00000044 <add>:
+  44:	b480      	push	{r7}
+  46:	b083      	sub	sp, #12
+  48:	af00      	add	r7, sp, #0
+  4a:	6078      	str	r0, [r7, #4]
+  4c:	6039      	str	r1, [r7, #0]
+  4e:	687a      	ldr	r2, [r7, #4]
+  50:	683b      	ldr	r3, [r7, #0]
+  52:	4413      	add	r3, r2
+  54:	4618      	mov	r0, r3
+  56:	370c      	adds	r7, #12
+  58:	46bd      	mov	sp, r7
+  5a:	bc80      	pop	{r7}
+  5c:	4770      	bx	lr
+
+0000005e <mul>:
+  5e:	b480      	push	{r7}
+  60:	b083      	sub	sp, #12
+  62:	af00      	add	r7, sp, #0
+  64:	6078      	str	r0, [r7, #4]
+  66:	6039      	str	r1, [r7, #0]
+  68:	687b      	ldr	r3, [r7, #4]
+  6a:	683a      	ldr	r2, [r7, #0]
+  6c:	fb02 f303 	mul.w	r3, r2, r3
+  70:	4618      	mov	r0, r3
+  72:	370c      	adds	r7, #12
+  74:	46bd      	mov	sp, r7
+  76:	bc80      	pop	{r7}
+  78:	4770      	bx	lr
+
+0000007a <mymax>:
+  7a:	b480      	push	{r7}
+  7c:	b087      	sub	sp, #28
+  7e:	af00      	add	r7, sp, #0
+  80:	60f8      	str	r0, [r7, #12]
+  82:	60b9      	str	r1, [r7, #8]
+  84:	607a      	str	r2, [r7, #4]
+  86:	68fb      	ldr	r3, [r7, #12]
+  88:	617b      	str	r3, [r7, #20]
+  8a:	68ba      	ldr	r2, [r7, #8]
+  8c:	697b      	ldr	r3, [r7, #20]
+  8e:	429a      	cmp	r2, r3
+  90:	dd01      	ble.n	96 <mymax+0x1c>
+  92:	68bb      	ldr	r3, [r7, #8]
+  94:	617b      	str	r3, [r7, #20]
+  96:	687a      	ldr	r2, [r7, #4]
+  98:	697b      	ldr	r3, [r7, #20]
+  9a:	429a      	cmp	r2, r3
+  9c:	dd01      	ble.n	a2 <mymax+0x28>
+  9e:	687b      	ldr	r3, [r7, #4]
+  a0:	617b      	str	r3, [r7, #20]
+  a2:	697b      	ldr	r3, [r7, #20]
+  a4:	4618      	mov	r0, r3
+  a6:	371c      	adds	r7, #28
+  a8:	46bd      	mov	sp, r7
+  aa:	bc80      	pop	{r7}
+  ac:	4770      	bx	lr
+
+000000ae <test_add>:
+  ae:	b580      	push	{r7, lr}
+  b0:	af00      	add	r7, sp, #0
+  b2:	2101      	movs	r1, #1
+  b4:	2001      	movs	r0, #1
+  b6:	f7ff ffc5 	bl	44 <add>
+  ba:	4603      	mov	r3, r0
+  bc:	2b02      	cmp	r3, #2
+  be:	d103      	bne.n	c8 <test_add+0x1a>
+  c0:	481a      	ldr	r0, [pc, #104]	; (12c <test_add+0x7e>)
+  c2:	f7ff ffa7 	bl	14 <print>
+  c6:	e007      	b.n	d8 <test_add+0x2a>
+  c8:	4819      	ldr	r0, [pc, #100]	; (130 <test_add+0x82>)
+  ca:	f7ff ffa3 	bl	14 <print>
+  ce:	4b19      	ldr	r3, [pc, #100]	; (134 <test_add+0x86>)
+  d0:	681b      	ldr	r3, [r3, #0]
+  d2:	3301      	adds	r3, #1
+  d4:	4a17      	ldr	r2, [pc, #92]	; (134 <test_add+0x86>)
+  d6:	6013      	str	r3, [r2, #0]
+  d8:	2101      	movs	r1, #1
+  da:	f04f 30ff 	mov.w	r0, #4294967295	; 0xffffffff
+  de:	f7ff ffb1 	bl	44 <add>
+  e2:	4603      	mov	r3, r0
+  e4:	2b00      	cmp	r3, #0
+  e6:	d103      	bne.n	f0 <test_add+0x42>
+  e8:	4813      	ldr	r0, [pc, #76]	; (138 <test_add+0x8a>)
+  ea:	f7ff ff93 	bl	14 <print>
+  ee:	e007      	b.n	100 <test_add+0x52>
+  f0:	4812      	ldr	r0, [pc, #72]	; (13c <test_add+0x8e>)
+  f2:	f7ff ff8f 	bl	14 <print>
+  f6:	4b0f      	ldr	r3, [pc, #60]	; (134 <test_add+0x86>)
+  f8:	681b      	ldr	r3, [r3, #0]
+  fa:	3301      	adds	r3, #1
+  fc:	4a0d      	ldr	r2, [pc, #52]	; (134 <test_add+0x86>)
+  fe:	6013      	str	r3, [r2, #0]
+ 100:	2117      	movs	r1, #23
+ 102:	2064      	movs	r0, #100	; 0x64
+ 104:	f7ff ff9e 	bl	44 <add>
+ 108:	4603      	mov	r3, r0
+ 10a:	2b7b      	cmp	r3, #123	; 0x7b
+ 10c:	d103      	bne.n	116 <test_add+0x68>
+ 10e:	480c      	ldr	r0, [pc, #48]	; (140 <test_add+0x92>)
+ 110:	f7ff ff80 	bl	14 <print>
+ 114:	e007      	b.n	126 <test_add+0x78>
+ 116:	480b      	ldr	r0, [pc, #44]	; (144 <test_add+0x96>)
+ 118:	f7ff ff7c 	bl	14 <print>
+ 11c:	4b05      	ldr	r3, [pc, #20]	; (134 <test_add+0x86>)
+ 11e:	681b      	ldr	r3, [r3, #0]
+ 120:	3301      	adds	r3, #1
+ 122:	4a04      	ldr	r2, [pc, #16]	; (134 <test_add+0x86>)
+ 124:	6013      	str	r3, [r2, #0]
+ 126:	bf00      	nop
+ 128:	bd80      	pop	{r7, pc}
+ 12a:	bf00      	nop
+ 12c:	0000028c 	.word	0x0000028c
+ 130:	0000029c 	.word	0x0000029c
+ 134:	00000000 	.word	0x00000000
+ 138:	000002ac 	.word	0x000002ac
+ 13c:	000002bc 	.word	0x000002bc
+ 140:	000002cc 	.word	0x000002cc
+ 144:	000002e0 	.word	0x000002e0
+
+00000148 <test_mul>:
+ 148:	b580      	push	{r7, lr}
+ 14a:	af00      	add	r7, sp, #0
+ 14c:	2103      	movs	r1, #3
+ 14e:	2003      	movs	r0, #3
+ 150:	f7ff ff85 	bl	5e <mul>
+ 154:	4603      	mov	r3, r0
+ 156:	2b09      	cmp	r3, #9
+ 158:	d103      	bne.n	162 <test_mul+0x1a>
+ 15a:	4810      	ldr	r0, [pc, #64]	; (19c <test_mul+0x54>)
+ 15c:	f7ff ff5a 	bl	14 <print>
+ 160:	e007      	b.n	172 <test_mul+0x2a>
+ 162:	480f      	ldr	r0, [pc, #60]	; (1a0 <test_mul+0x58>)
+ 164:	f7ff ff56 	bl	14 <print>
+ 168:	4b0e      	ldr	r3, [pc, #56]	; (1a4 <test_mul+0x5c>)
+ 16a:	681b      	ldr	r3, [r3, #0]
+ 16c:	3301      	adds	r3, #1
+ 16e:	4a0d      	ldr	r2, [pc, #52]	; (1a4 <test_mul+0x5c>)
+ 170:	6013      	str	r3, [r2, #0]
+ 172:	2163      	movs	r1, #99	; 0x63
+ 174:	2000      	movs	r0, #0
+ 176:	f7ff ff72 	bl	5e <mul>
+ 17a:	4603      	mov	r3, r0
+ 17c:	2b00      	cmp	r3, #0
+ 17e:	d103      	bne.n	188 <test_mul+0x40>
+ 180:	4809      	ldr	r0, [pc, #36]	; (1a8 <test_mul+0x60>)
+ 182:	f7ff ff47 	bl	14 <print>
+ 186:	e007      	b.n	198 <test_mul+0x50>
+ 188:	4808      	ldr	r0, [pc, #32]	; (1ac <test_mul+0x64>)
+ 18a:	f7ff ff43 	bl	14 <print>
+ 18e:	4b05      	ldr	r3, [pc, #20]	; (1a4 <test_mul+0x5c>)
+ 190:	681b      	ldr	r3, [r3, #0]
+ 192:	3301      	adds	r3, #1
+ 194:	4a03      	ldr	r2, [pc, #12]	; (1a4 <test_mul+0x5c>)
+ 196:	6013      	str	r3, [r2, #0]
+ 198:	bf00      	nop
+ 19a:	bd80      	pop	{r7, pc}
+ 19c:	000002f4 	.word	0x000002f4
+ 1a0:	00000304 	.word	0x00000304
+ 1a4:	00000000 	.word	0x00000000
+ 1a8:	00000314 	.word	0x00000314
+ 1ac:	00000324 	.word	0x00000324
+
+000001b0 <test_max>:
+ 1b0:	b580      	push	{r7, lr}
+ 1b2:	af00      	add	r7, sp, #0
+ 1b4:	2205      	movs	r2, #5
+ 1b6:	2107      	movs	r1, #7
+ 1b8:	2003      	movs	r0, #3
+ 1ba:	f7ff ff5e 	bl	7a <mymax>
+ 1be:	4603      	mov	r3, r0
+ 1c0:	2b07      	cmp	r3, #7
+ 1c2:	d103      	bne.n	1cc <test_max+0x1c>
+ 1c4:	4812      	ldr	r0, [pc, #72]	; (210 <test_max+0x60>)
+ 1c6:	f7ff ff25 	bl	14 <print>
+ 1ca:	e007      	b.n	1dc <test_max+0x2c>
+ 1cc:	4811      	ldr	r0, [pc, #68]	; (214 <test_max+0x64>)
+ 1ce:	f7ff ff21 	bl	14 <print>
+ 1d2:	4b11      	ldr	r3, [pc, #68]	; (218 <test_max+0x68>)
+ 1d4:	681b      	ldr	r3, [r3, #0]
+ 1d6:	3301      	adds	r3, #1
+ 1d8:	4a0f      	ldr	r2, [pc, #60]	; (218 <test_max+0x68>)
+ 1da:	6013      	str	r3, [r2, #0]
+ 1dc:	f06f 0202 	mvn.w	r2, #2
+ 1e0:	f06f 0108 	mvn.w	r1, #8
+ 1e4:	f04f 30ff 	mov.w	r0, #4294967295	; 0xffffffff
+ 1e8:	f7ff ff47 	bl	7a <mymax>
+ 1ec:	4603      	mov	r3, r0
+ 1ee:	f1b3 3fff 	cmp.w	r3, #4294967295	; 0xffffffff
+ 1f2:	d103      	bne.n	1fc <test_max+0x4c>
+ 1f4:	4809      	ldr	r0, [pc, #36]	; (21c <test_max+0x6c>)
+ 1f6:	f7ff ff0d 	bl	14 <print>
+ 1fa:	e007      	b.n	20c <test_max+0x5c>
+ 1fc:	4808      	ldr	r0, [pc, #32]	; (220 <test_max+0x70>)
+ 1fe:	f7ff ff09 	bl	14 <print>
+ 202:	4b05      	ldr	r3, [pc, #20]	; (218 <test_max+0x68>)
+ 204:	681b      	ldr	r3, [r3, #0]
+ 206:	3301      	adds	r3, #1
+ 208:	4a03      	ldr	r2, [pc, #12]	; (218 <test_max+0x68>)
+ 20a:	6013      	str	r3, [r2, #0]
+ 20c:	bf00      	nop
+ 20e:	bd80      	pop	{r7, pc}
+ 210:	00000334 	.word	0x00000334
+ 214:	00000348 	.word	0x00000348
+ 218:	00000000 	.word	0x00000000
+ 21c:	0000035c 	.word	0x0000035c
+ 220:	00000374 	.word	0x00000374
+
+00000224 <main>:
+ 224:	b580      	push	{r7, lr}
+ 226:	af00      	add	r7, sp, #0
+ 228:	4811      	ldr	r0, [pc, #68]	; (270 <main+0x4c>)
+ 22a:	f7ff fef3 	bl	14 <print>
+ 22e:	f7ff ff3e 	bl	ae <test_add>
+ 232:	f7ff ff89 	bl	148 <test_mul>
+ 236:	f7ff ffbb 	bl	1b0 <test_max>
+ 23a:	480e      	ldr	r0, [pc, #56]	; (274 <main+0x50>)
+ 23c:	f7ff feea 	bl	14 <print>
+ 240:	4b0d      	ldr	r3, [pc, #52]	; (278 <main+0x54>)
+ 242:	681b      	ldr	r3, [r3, #0]
+ 244:	f103 0230 	add.w	r2, r3, #48	; 0x30
+ 248:	4b0c      	ldr	r3, [pc, #48]	; (27c <main+0x58>)
+ 24a:	601a      	str	r2, [r3, #0]
+ 24c:	480c      	ldr	r0, [pc, #48]	; (280 <main+0x5c>)
+ 24e:	f7ff fee1 	bl	14 <print>
+ 252:	4b09      	ldr	r3, [pc, #36]	; (278 <main+0x54>)
+ 254:	681b      	ldr	r3, [r3, #0]
+ 256:	2b00      	cmp	r3, #0
+ 258:	d103      	bne.n	262 <main+0x3e>
+ 25a:	480a      	ldr	r0, [pc, #40]	; (284 <main+0x60>)
+ 25c:	f7ff feda 	bl	14 <print>
+ 260:	e002      	b.n	268 <main+0x44>
+ 262:	4809      	ldr	r0, [pc, #36]	; (288 <main+0x64>)
+ 264:	f7ff fed6 	bl	14 <print>
+ 268:	2300      	movs	r3, #0
+ 26a:	4618      	mov	r0, r3
+ 26c:	bd80      	pop	{r7, pc}
+ 26e:	bf00      	nop
+ 270:	0000038c 	.word	0x0000038c
+ 274:	00000398 	.word	0x00000398
+ 278:	00000000 	.word	0x00000000
+ 27c:	4000c000 	.word	0x4000c000
+ 280:	000003a0 	.word	0x000003a0
+ 284:	000003a4 	.word	0x000003a4
+ 288:	000003b4 	.word	0x000003b4
